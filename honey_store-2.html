@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عسل النحل | متجر العسل</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,Arial,sans-serif;background:#fffaf0;color:#3b260f;line-height:1.7}
+header{background:linear-gradient(135deg,#f6b817,#ffd96a);padding:22px 7%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #0002}
+.logo{font-size:25px;font-weight:800}.bee{font-size:28px}
+.hero{padding:65px 7%;text-align:center;background:radial-gradient(circle at 50% 20%,#fff4b8,#fffaf0 55%)}
+.hero h1{font-size:42px;margin-bottom:12px}.hero p{font-size:19px;color:#70512a;margin-bottom:25px}
+.btn{display:inline-block;background:#3b260f;color:#fff;padding:13px 28px;border-radius:30px;text-decoration:none;font-weight:bold;border:0;cursor:pointer;font-size:16px}
+section{padding:45px 7%}.title{text-align:center;font-size:30px;margin-bottom:28px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;max-width:1000px;margin:auto}
+.card{background:#fff;border-radius:18px;padding:22px;text-align:center;box-shadow:0 5px 20px #5b3b0d14;border:1px solid #f1dfb4}
+.jar{font-size:70px;margin-bottom:8px}.card h3{font-size:21px}.price{font-size:22px;font-weight:bold;color:#b87900;margin:10px}
+.order{max-width:600px;margin:auto;background:#fff;padding:25px;border-radius:20px;box-shadow:0 5px 25px #00000012}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 12px;border:1px solid #decfae;border-radius:10px;font-size:15px;background:#fffdf8}
+label{font-weight:bold}
+.order .btn{width:100%;margin-top:5px}
+.note{text-align:center;color:#7b6444;font-size:14px;margin-top:12px}
+footer{text-align:center;padding:25px;background:#3b260f;color:#fff}
+.whatsapp{position:fixed;left:18px;bottom:18px;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 4px 15px #0003;z-index:10}
+@media(max-width:600px){.hero h1{font-size:32px}.hero{padding:48px 6%}.logo{font-size:20px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🐝 آل حبيب</div>
+  <a class="btn" href="#order">اطلب الآن</a>
+</header>
+
+<div class="hero">
+  <h1>🍯 عسل آل حبيب الطبيعي</h1>
+  <p>عسل أبيض طبيعي بجودة عالية — اطلبه بسهولة والتوصيل لحد باب البيت.</p>
+  <a class="btn" href="#products">شوف المنتجات</a>
+</div>
+
+<section id="products">
+  <h2 class="title">منتجاتنا 🍯</h2>
+  <div class="products">
+    <div class="card">
+      <div class="jar">🍯</div>
+      <h3>عسل أبيض</h3>
+      <p>عبوة 1 كيلو</p>
+      <div class="price">130 جنيه</div>
+      <button class="btn" onclick="choose('عسل أبيض - 1 كيلو')">اطلب الآن</button>
+    </div>
+    <div class="card">
+      <div class="jar">🍯</div>
+      <h3>عسل أبيض متبلور</h3>
+      <p>عبوة 1 كيلو</p>
+      <div class="price">135 جنيه</div>
+      <button class="btn" onclick="choose('عسل أبيض متبلور - 1 كيلو')">اطلب الآن</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="title">ليه تختارنا؟</h2>
+  <div class="products">
+    <div class="card"><h3>🍯 جودة عالية</h3><p>منتجات مختارة بعناية.</p></div>
+    <div class="card"><h3>📦 توصيل للبيت</h3><p>اطلب بسهولة واستلم عند بابك.</p></div>
+    <div class="card"><h3>🤝 ثقة وأمان</h3><p>نتواصل معاك لتأكيد الطلب.</p></div>
+  </div>
+</section>
+
+<section id="order">
+  <h2 class="title">اطلب دلوقتي</h2>
+  <form class="order" onsubmit="sendOrder(event)">
+    <label>الاسم</label>
+    <input id="name" required placeholder="اكتب اسمك">
+    <label>رقم الموبايل</label>
+    <input id="phone" type="tel" required placeholder="01xxxxxxxxx">
+    <label>المحافظة</label>
+    <input id="city" required placeholder="المحافظة">
+    <label>العنوان</label>
+    <textarea id="address" required placeholder="العنوان بالتفصيل"></textarea>
+    <label>المنتج</label>
+    <select id="product">
+      <option>عسل أبيض - 1 كيلو</option>
+      <option>عسل أبيض متبلور - 1 كيلو</option>
+    </select>
+    <label>الكمية</label>
+    <input id="qty" type="number" min="1" value="1" required>
+    <button class="btn" type="submit">تأكيد الطلب عبر واتساب</button>
+    <div class="note">سيتم فتح واتساب وإرسال بيانات الطلب لك.</div>
+  </form>
+</section>
+
+<footer>
+  <p>🐝 آل حبيب — عسل طبيعي تحبه</p>
+  <p>© 2026 جميع الحقوق محفوظة</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/201000000000" target="_blank" aria-label="WhatsApp">☏</a>
+
+<script>
+const WHATSAPP = "201127913792"; // غيّر الرقم إلى رقم واتساب الخاص بك
+
+function choose(product){
+  document.getElementById("product").value=product;
+  document.getElementById("order").scrollIntoView({behavior:"smooth"});
+}
+
+function sendOrder(e){
+  e.preventDefault();
+  const name=document.getElementById("name").value;
+  const phone=document.getElementById("phone").value;
+  const city=document.getElementById("city").value;
+  const address=document.getElementById("address").value;
+  const product=document.getElementById("product").value;
+  const qty=document.getElementById("qty").value;
+  const msg=`طلب جديد 🍯%0A%0Aالاسم: ${name}%0Aالموبايل: ${phone}%0Aالمحافظة: ${city}%0Aالعنوان: ${address}%0Aالمنتج: ${product}%0Aالكمية: ${qty}`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${msg}`,"_blank");
+}
+</script>
+</body>
+</html>
